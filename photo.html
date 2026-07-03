@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Beautiful Memories ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffd3a5);
+    padding:30px;
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    background:rgba(255,255,255,.18);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:35px;
+    text-align:center;
+    color:white;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+h1{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+p{
+    font-size:20px;
+    margin:20px 0;
+    line-height:1.6;
+}
+
+button{
+    border:none;
+    padding:14px 35px;
+    margin:10px;
+    border-radius:40px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.yes{
+    background:white;
+    color:#ff4081;
+}
+
+.no{
+    background:#444;
+    color:white;
+}
+
+.next{
+    background:white;
+    color:#ff4081;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#photoSection{
+    display:none;
+}
+
+img{
+    width:100%;
+    max-width:400px;
+    height:450px;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+    margin-top:20px;
+}
+
+#counter{
+    margin-top:15px;
+    font-size:18px;
+    color:#fff8c6;
+}
+
+.memoryBtn{
+    display:inline-block;
+    margin-top:25px;
+    padding:15px 35px;
+    background:white;
+    color:#ff4081;
+    text-decoration:none;
+    font-size:20px;
+    font-weight:bold;
+    border-radius:40px;
+    transition:.3s;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+
+.memoryBtn:hover{
+    background:#ff4081;
+    color:white;
+    transform:scale(1.08);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📸 Our Beautiful Memories ❤️</h1>
+
+<div id="question">
+
+<p>Would you like to see our beautiful memories together? 😊</p>
+
+<button class="yes" onclick="startGallery()">Yes ❤️</button>
+
+<button class="no" onclick="noClick()">No 😅</button>
+
+</div>
+
+<div id="photoSection">
+
+<img id="photo" src="" alt="Memory">
+
+<p id="counter"></p>
+
+<button class="next" onclick="nextPhoto()">
+Next Memory ❤️
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const photos = [
+    "./image/img1.jpg",
+    "./image/img.jpg",
+    "./image/img3.jpg",
+    "./image/img4.jpg",
+    "./image/img5.jpg",
+    "./image/img6.jpg",
+    "./image/img7.jpg",
+    "./image/img8.jpg",
+    "./image/img9.jpg",
+    "./image/img10.jpg",
+    "./image/img11.jpg",
+    "./image/img12.jpg",
+    "./image/img13.jpg"
+];
+
+let current = 0;
+
+function startGallery(){
+
+    document.getElementById("question").style.display = "none";
+
+    document.getElementById("photoSection").style.display = "block";
+
+    document.getElementById("photo").src = photos[current];
+
+    document.getElementById("counter").innerHTML =
+    "Memory " + (current + 1) + " of " + photos.length + " ❤️";
+
+}
+
+function nextPhoto(){
+
+    current++;
+
+    if(current < photos.length){
+
+        document.getElementById("photo").src = photos[current];
+
+        document.getElementById("counter").innerHTML =
+        "Memory " + (current + 1) + " of " + photos.length + " ❤️";
+
+    }
+    else{
+
+        document.getElementById("photoSection").innerHTML = `
+
+        <h2>🎉 You've Seen All Our Beautiful Memories ❤️</h2>
+
+        <p style="margin:20px 0;font-size:18px;line-height:1.8;">
+            Every picture tells a beautiful story.<br>
+            But the journey isn't over yet... 💖<br><br>
+            Click below to see all our memories together.
+        </p>
+
+        <a href="video.html" class="memoryBtn">
+            📸 View All Memories
+        </a>
+
+        `;
+
+    }
+
+}
+
+function noClick(){
+
+    alert("😄 Come on! Click 'Yes' and let's relive our beautiful memories together ❤️");
+
+}
+
+</script>
+
+</body>
+</html>

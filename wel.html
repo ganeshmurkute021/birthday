@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 🎂</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff6a88,#ff99ac,#ffc3a0);
+    overflow:hidden;
+}
+
+/* Floating Hearts */
+body::before,
+body::after{
+    content:"❤️ ❤️ 🎈 ❤️ 🎉";
+    position:absolute;
+    font-size:35px;
+    opacity:.15;
+    animation:float 12s linear infinite;
+}
+
+body::after{
+    right:20px;
+    animation-duration:16s;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+.card{
+    width:90%;
+    max-width:700px;
+    text-align:center;
+    padding:50px;
+    border-radius:25px;
+    background:rgba(255,255,255,.18);
+    backdrop-filter:blur(12px);
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+    color:white;
+}
+
+h1{
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:22px;
+    line-height:1.8;
+    margin-bottom:15px;
+}
+
+a{
+    display:inline-block;
+    margin-top:35px;
+    padding:16px 40px;
+    text-decoration:none;
+    background:white;
+    color:#ff3d6e;
+    border-radius:50px;
+    font-size:22px;
+    font-weight:bold;
+    transition:.4s;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+
+a:hover{
+    transform:translateY(-5px) scale(1.08);
+    background:#ff3d6e;
+    color:white;
+}
+
+@media(max-width:768px){
+
+h1{
+    font-size:40px;
+}
+
+p{
+    font-size:18px;
+}
+
+a{
+    font-size:18px;
+    padding:14px 30px;
+}
+
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<h1>🎂 Happy Birthday 🎂</h1>
+
+
+<p>May your day be filled with happiness, love, and lots of smiles. ✨</p>
+
+<a href="wish.html">Click Here 🎁</a>
+
+</div>
+
+</body>
+</html>
+
